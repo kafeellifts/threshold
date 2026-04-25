@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0A0908;
+  --color-paper: #F2EDE4;
+  --color-ember: #E8622A;
+  --color-gold: #C9963A;
+  --color-mist: #8C8479;
+  --color-depth: #161412;
+  --color-glow: rgba(232,98,42,0.15);
+
+  --font-syne: "Syne", sans-serif;
+  --font-dm-sans: "DM Sans", sans-serif;
+  --font-courier: "Courier Prime", monospace;
+  
+  --animate-pulse: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --void: #0A0908;
+  --paper: #F2EDE4;
+  --ember: #E8622A;
+  --gold: #C9963A;
+  --mist: #8C8479;
+  --depth: #161412;
+  --glow: rgba(232,98,42,0.15);
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background-color: var(--void);
+  color: var(--paper);
+  /* Subtle radial gradient */
+  background: radial-gradient(circle at center, var(--depth) 0%, var(--void) 100%);
+  min-height: 100vh;
+  /* Noise texture */
+  position: relative;
+}
+
+/* Noise overlay using base64 SVG */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.03;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-syne);
+}
+
+/* Base custom animations */
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.animate-pulse-fast {
+  animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-shake {
+  animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.text-courier {
+  font-family: var(--font-courier);
+}
